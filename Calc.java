@@ -32,7 +32,7 @@ public class Calc {
             case "multiplica":
                 return multiplica(num1, num2);
             case "divide":
-                return divideE(num1, num2);
+                return divide(num1, num2);
             default:
                 throw new IllegalArgumentException("Operación no soportada");
         }
@@ -42,7 +42,10 @@ public class Calc {
         return num1 * num2;
     }
 
-    public static int divideE(int num1, int num2) {
+    public static int divide(int num1, int num2) {
+        if (num2 == 0) {
+            throw new IllegalArgumentException("Error: No se puede dividir por cero");
+        }
         return num1 / num2;
     }
 
